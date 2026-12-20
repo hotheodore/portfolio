@@ -22,50 +22,50 @@ coverImage: "/images/sw-weh-fusion.png"
 coverPosition: "52% 52%"
 specs:
   - label: "Architecture"
-    value: "Side-wall cantilevered frame with 100% dry deck-side electronics"
+    value: "Side-wall cantilevered frame; 100% dry deck-side electronics"
   - label: "Drive Stage"
-    value: "Guided float coupled to a bidirectional timing-belt speed-up stage"
+    value: "Guided float with bidirectional timing-belt speed-up stage"
   - label: "Bench Rig"
-    value: "Linear wave-emulator with synchronized force, velocity, and power sensors"
+    value: "Linear wave-emulator with force, velocity, and power sensors"
   - label: "Target Budget"
-    value: "< $300 total for harvester hardware and bench instrumentation"
+    value: "< $300 total (harvester + bench instrumentation)"
 figures:
   - label: "FIG 1.1"
     title: "Rev D Mechanical Subassembly in Autodesk Fusion"
-    caption: "Parametric CAD assembly showing the cantilevered PVC deck arm, 3D-printed frame brackets, dual-bearing vertical guide block, 316 stainless guide rod with split end-stop collars, translucent cylindrical foam float with central ballast core, and 50 mm torque calibration lever."
+    caption: "CAD assembly: cantilevered PVC deck arm, 3D-printed brackets, dual-bearing guide block, 316 stainless guide rod with split collars, ballasted foam float, and 50 mm torque lever."
     recommendedPath: "/images/sw-weh-fusion.png"
     src: "/images/sw-weh-fusion.png"
   - label: "FIG 1.2"
     title: "3-Phase Electrical Power Pipeline & 5-Stage Conversion Waterfall"
-    caption: "End-to-end electrical architecture from the bidirectional belt-driven 3-phase generator through the 6-diode Schottky rectifier, TVS overvoltage clamp, TI BQ25570 harvester IC, and fused LiFePO4 storage cell, with synchronized HX711, AS5600, and dual INA228 power monitors."
+    caption: "Power path: belt-driven 3-phase generator → 6-diode Schottky rectifier → TVS clamp → TI BQ25570 IC → fused LiFePO4 cell, logged by HX711, AS5600, and dual INA228 monitors."
     recommendedPath: "/images/sw-weh-electrical-schematic.svg"
     src: "/images/sw-weh-electrical-schematic.svg"
   - label: "FIG 1.3"
     title: "Benchtop Linear Wave-Emulator & Pool Side-Wall Architecture"
-    caption: "Two-phase validation plan: a NEMA 17 stepper-driven linear rail replays recorded pool waves for repeatable A/B efficiency tests before deploying the weighted, dry-electronics side-wall frame at the pool."
+    caption: "NEMA 17 linear rail replays recorded pool waves for repeatable A/B efficiency tests ahead of pool-deck deployment."
     recommendedPath: "/images/sw-weh-bench-schematic.svg"
     src: "/images/sw-weh-bench-schematic.svg"
 ---
 
 ## Problem & Objective
 
-Building on lessons from the first-generation [Kinetic Wave Energy Harvester](/portfolio/projects/kinetic-wave-harvester/), this project reframes pool wave harvesting as an **instrumented bench-to-pool engineering platform**. Swimming pool wakes are slow, irregular, and difficult to reproduce for clean comparisons. The goal is to design a side-wall mounted harvester that captures energy across both upward and downward wave motion while validating every conversion stage on a repeatable desktop test rig before pool deployment.
+Building on the Gen-1 [Kinetic Wave Energy Harvester](/portfolio/projects/kinetic-wave-harvester/), this **instrumented bench-to-pool platform** tackles slow, irregular pool wakes. The side-wall harvester captures both upward and downward heave while validating every conversion stage on a repeatable desktop rig before pool testing.
 
 ## Mechanical Architecture
 
-- **Dry deck-side electronics:** A weighted, non-destructive frame anchors on the pool deck so the 3-phase generator, rectifier, power-conditioning hardware, and battery remain completely above the waterline.
-- **Bidirectional belt drive:** A guided foam float with sealed stainless ballast drives a preloaded timing-belt speed-up stage, harvesting energy on both heave strokes instead of wasting the upstroke.
-- **Pool-safe materials:** Only 316 stainless steel hardware, closed-cell foam, and polymer sleeve bearings contact chlorinated water—eliminating corrosion risks and submerged wiring.
+- **Dry electronics:** Weighted deck frame keeps the 3-phase generator, rectifier, converter, and battery above water.
+- **Bidirectional belt drive:** Ballasted foam float drives a preloaded timing-belt speed-up stage on both heave strokes.
+- **Pool-safe wetted parts:** Only 316 stainless hardware, closed-cell foam, and polymer sleeve bearings contact chlorinated water.
 
 ## Bench-First Testing Plan
 
-Rather than guessing output power in uncontrolled water, development follows a stage-gate testing plan under a **$300 budget**:
+Four-stage plan under a **$300 budget**:
 
-1. **Generator characterization:** Measure electrical resistance, inductance, back-EMF constant, and cogging torque across realistic wave speeds to size the belt speed-up ratio and protection limits.
-2. **Benchtop linear wave-emulator:** Drive the harvester mechanically with a stepper-powered linear rail while logging synchronized force, velocity, and voltage/current data.
-3. **Stage-by-stage loss mapping:** Integrate real power at each boundary—mechanical input, 3-phase AC output, rectified DC, conditioned converter output, and stored energy—to pinpoint where losses occur.
-4. **Power-electronics & pool validation:** Compare passive diode rectification against improved conversion and storage circuits on identical replayed wave profiles before approved pool testing.
+1. **Generator characterization:** Measure resistance, inductance, back-EMF constant, and cogging torque to size the belt ratio and protection limits.
+2. **Linear wave-emulator:** Drive the harvester via a stepper rail while logging synchronized force, velocity, voltage, and current.
+3. **Loss mapping:** Integrate power across mechanical input, 3-phase AC, rectified DC, conditioned output, and battery storage.
+4. **Converter & pool validation:** A/B-test passive rectification against active conversion on identical wave profiles before pool runs.
 
 ## Current Status
 
-The mechanical architecture, CAD models, and stage-gate test plan are complete, and current work focuses on generator bench characterization and assembling the instrumented linear wave-emulator rig.
+Mechanical architecture, CAD, and test plan are complete; currently characterizing the generator and assembling the wave-emulator rig.

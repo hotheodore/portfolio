@@ -24,64 +24,64 @@ coverImage: "/images/vbt-img_2119.png"
 coverPosition: "50% 48%"
 specs:
   - label: "Hardware"
-    value: "ESP32 microcontroller, MPU-6050 IMU, LiPo battery charging circuit"
+    value: "ESP32, MPU-6050 IMU, LiPo charging circuit"
   - label: "Enclosure"
-    value: "Custom 3D-printed wrist-worn housing"
+    value: "Custom 3D-printed wrist housing"
   - label: "Firmware"
-    value: "Arduino C++ with baseline calibration & velocity-loss recommendation algorithm"
+    value: "Arduino C++ with calibration & velocity-loss algorithm"
   - label: "Performance"
-    value: ">95% rep detection accuracy; <50 ms end-to-end Bluetooth latency"
+    value: ">95% rep accuracy; <50 ms Bluetooth latency"
 figures:
   - label: "FIG 3.1"
     title: "Breadboard Prototype — ESP32, MPU-6050 IMU & OLED Display"
-    caption: "Bench prototype integrating the ESP-32D microcontroller, MPU-6050 6-axis accelerometer/gyroscope, and 0.96-inch I2C OLED display over a shared I2C bus prior to enclosure packaging."
+    caption: "ESP-32D, MPU-6050 6-axis IMU, and 0.96-inch OLED on a shared I2C bus prior to enclosure packaging."
     recommendedPath: "/images/vbt-img_2119.png"
     src: "/images/vbt-img_2119.png"
   - label: "FIG 3.2"
     title: "Companion Web Application (RepTracker on GitHub Pages)"
-    caption: "Live smartphone readout from hotheodore.github.io showing a completed 6-rep set, per-rep durations (1.53s–1.12s), 1.70s baseline, computed velocity loss, and automated VBT load guidance."
+    caption: "Live phone readout (hotheodore.github.io): 6-rep set, rep durations (1.53s–1.12s), 1.70s baseline, velocity loss, and load guidance."
     recommendedPath: "/images/vbt-webapp.png"
     src: "/images/vbt-webapp.png"
   - label: "FIG 3.3"
     title: "Compact ESP32 + MPU-6050 Breadboard Layout"
-    caption: "Compact wiring iteration pairing the ESP-32D with the MPU-6050 breakout directly on a mini breadboard to validate I2C communication and raw motion sampling before adding the OLED display."
+    caption: "Mini breadboard pairing ESP-32D and MPU-6050 to verify I2C and raw motion sampling before adding the OLED."
     recommendedPath: "/images/vbt-img_2061.png"
     src: "/images/vbt-img_2061.png"
   - label: "FIG 3.4"
     title: "Initial Bench Bring-Up — ESP32 Wired to MPU-6050"
-    caption: "First hardware bring-up connecting the ESP-32D development board to the MPU-6050 accelerometer over jumper leads for initial sensor verification."
+    caption: "Initial jumper-lead bring-up connecting ESP-32D to the MPU-6050 for sensor verification."
     recommendedPath: "/images/vbt-img_2059.png"
     src: "/images/vbt-img_2059.png"
   - label: "FIG 3.5"
     title: "Initial Arduino C++ Accelerometer Bring-Up & Serial Monitor"
-    caption: "First firmware verification reading live 3-axis raw acceleration telemetry (X, Y, Z) over I2C pins 21/22 at 115200 baud to establish baseline calibration offsets."
+    caption: "Live 3-axis raw acceleration (X, Y, Z) on I2C pins 21/22 at 115200 baud for baseline calibration."
     recommendedPath: "/images/vbt-first-code.png"
     src: "/images/vbt-first-code.png"
 ---
 
 ## Problem & Objective
 
-Velocity-based training (VBT) helps athletes regulate intensity by stopping or adjusting a set when barbell or movement speed drops below a target threshold. Dedicated commercial VBT trackers are expensive and closed-source. The goal was to build a **low-cost, wrist-worn wearable** capable of real-time rep detection and live feedback directly on a smartphone.
+Velocity-based training (VBT) regulates intensity by stopping or adjusting sets when bar speed drops below a threshold. Because commercial trackers are costly and closed-source, this project builds a **low-cost, wrist-worn wearable** for real-time rep detection and phone feedback.
 
 ## Hardware & Packaging
 
-- **Compute & sensing:** Paired an **ESP32 microcontroller** with an **MPU-6050 6-axis accelerometer/gyroscope** for compact motion capture and onboard wireless output.
-- **Power:** Integrated a **LiPo battery charging circuit** for rechargeable, cable-free gym sessions.
-- **Enclosure:** Designed and **3D-printed a custom wrist-worn enclosure** to house the electronics securely during dynamic movement.
+- **Compute & sensing:** **ESP32** + **MPU-6050 6-axis IMU** for compact motion capture and Bluetooth.
+- **Power:** Integrated **LiPo charging circuit** for cable-free gym use.
+- **Enclosure:** Custom **3D-printed wrist housing** built for dynamic lifts.
 
 ## Embedded Firmware & Algorithm
 
-Written in **Arduino C++**, the firmware handles the full sensing-to-recommendation pipeline on the device:
+**Arduino C++** firmware runs the full pipeline on-device:
 
-- **Baseline calibration:** Establishes sensor reference offsets prior to tracking to minimize drift and orientation error.
-- **Real-time rep detection:** Segments movement cycles directly on the ESP32, achieving **above 95% rep detection accuracy**.
-- **VBT recommendation engine:** Tracks velocity drop across repetitions using **velocity-loss thresholds** to flag when a set should stop or adjust load.
+- **Calibration:** Sets baseline offsets before tracking to curb drift and orientation error.
+- **Rep detection:** Segments movement cycles on-device with **>95% accuracy**.
+- **VBT guidance:** Tracks per-rep **velocity loss** to flag stop-set or load adjustments.
 
 ## Wireless Companion Web App
 
-- Streams live Bluetooth telemetry from the ESP32 directly to a **custom web application hosted on GitHub Pages**.
-- Displays real-time rep tracking and post-set summaries on a smartphone with **under 50 ms latency**—requiring no native app store install.
+- Streams Bluetooth telemetry to a **GitHub Pages web app** with zero app-store install.
+- Displays live rep counts and set summaries in **<50 ms**.
 
 ## Results & Reflection
 
-Combining embedded signal processing, custom 3D-printed packaging, and a zero-install web client produced a responsive, end-to-end training tool that stays lightweight during real lifts. Source code and technical details are available in the [reptracker repository](https://github.com/hotheodore/reptracker).
+Combining embedded signal processing, 3D-printed packaging, and a zero-install web client produced a lightweight, responsive training tool. Code is in the [reptracker repository](https://github.com/hotheodore/reptracker).
