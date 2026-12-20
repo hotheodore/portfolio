@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="Side-Wall Wave Energy Harvester Benchtop Linear Wave-Emulator and Pool Side-Wall Mechanical Architecture">
+  <defs>
+    <style>
+      .bg { fill: #F8F9FB; }
+      .grid { stroke: rgba(15, 23, 42, 0.05); stroke-width: 1; }
+      .frame { fill: #FFFFFF; stroke: rgba(15, 23, 42, 0.14); stroke-width: 1.25; }
+      .panel { fill: #F8FAFC; stroke: rgba(15, 23, 42, 0.12); stroke-width: 1.2; }
+      .title { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .kicker { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #1D4ED8; letter-spacing: 0.06em; }
+      .h3 { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .body { font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 11px; fill: #334155; }
+      .mono { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 10px; fill: #1D4ED8; font-weight: 600; }
+      .mono-dark { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 10px; fill: #0F172A; font-weight: 600; }
+      .mono-muted { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 10px; fill: #475569; }
+      .struct { fill: #E2E8F0; stroke: #0F172A; stroke-width: 1.6; }
+      .accent-fill { fill: #EFF6FF; stroke: #1D4ED8; stroke-width: 1.8; }
+      .water { fill: rgba(29, 78, 216, 0.09); stroke: #1D4ED8; stroke-width: 1.8; }
+    </style>
+    <pattern id="draftGrid2" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" class="grid" />
+    </pattern>
+  </defs>
+
+  <rect width="1120" height="560" class="bg" />
+  <rect width="1120" height="560" fill="url(#draftGrid2)" />
+  <rect x="20" y="20" width="1080" height="520" rx="12" class="frame" />
+
+  <!-- Header -->
+  <text x="44" y="52" class="kicker">SW-WEH REV D · BENCH-TO-POOL MECHANICAL ARCHITECTURE</text>
+  <text x="44" y="75" class="title">Repeatable Benchtop Wave-Emulator (Phase 1–2A) → Side-Wall Pool Validation (Phase 2B)</text>
+  <line x1="44" y1="90" x2="1076" y2="90" stroke="rgba(15,23,42,0.1)" stroke-width="1" />
+
+  <!-- LEFT PANEL: Benchtop Wave-Emulator Rig -->
+  <rect x="44" y="108" width="500" height="408" rx="10" class="panel" />
+  <text x="64" y="134" class="mono">PHASE 1A–2A · CONTROLLED A/B TESTING</text>
+  <text x="64" y="155" class="h3">Desktop Linear Wave-Emulator Rig</text>
+
+  <!-- Stepper + Rail Graphic -->
+  <rect x="74" y="200" width="70" height="62" rx="5" class="struct" />
+  <text x="109" y="227" text-anchor="middle" class="mono-dark">NEMA 17</text>
+  <text x="109" y="242" text-anchor="middle" class="mono-muted">Stepper</text>
+
+  <!-- Linear rail -->
+  <rect x="144" y="222" width="186" height="18" rx="3" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.4" />
+  <rect x="204" y="206" width="52" height="50" rx="5" class="accent-fill" />
+  <text x="230" y="235" text-anchor="middle" class="mono">RAIL</text>
+  <!-- Motion arrows -->
+  <path d="M 180 194 L 278 194" stroke="#1D4ED8" stroke-width="1.6" />
+  <polygon points="180,194 188,189 188,199" fill="#1D4ED8" />
+  <polygon points="278,194 270,189 270,199" fill="#1D4ED8" />
+  <text x="230" y="185" text-anchor="middle" class="mono">1.25 / 1.43 Hz + Pool Replay</text>
+
+  <!-- Load cell coupling -->
+  <rect x="330" y="212" width="66" height="38" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+  <text x="363" y="229" text-anchor="middle" class="mono-dark">HX711</text>
+  <text x="363" y="242" text-anchor="middle" class="mono-muted">Load Cell</text>
+
+  <!-- Belt + Generator + Encoder -->
+  <line x1="396" y1="231" x2="430" y2="231" stroke="#0F172A" stroke-width="2" />
+  <circle cx="462" cy="231" r="30" class="accent-fill" />
+  <text x="462" y="227" text-anchor="middle" class="mono">3-PH GEN</text>
+  <text x="462" y="241" text-anchor="middle" class="mono-muted">+ AS5600</text>
+
+  <!-- Bench Rig Callouts -->
+  <rect x="64" y="294" width="460" height="198" rx="8" fill="#FFFFFF" stroke="rgba(15,23,42,0.1)" />
+  <text x="82" y="320" class="h3">Why Bench First, Pool Second?</text>
+  <text x="82" y="344" class="body">• Replays identical aerobic (3–5 cm, 1.25 Hz), sprint (7–10 cm, 1.43 Hz),</text>
+  <text x="92" y="361" class="body">and recorded irregular pool wakes for repeatable A/B comparisons.</text>
+  <text x="82" y="387" class="body">• Measures true mechanical input P_mech = F(t)·v(t) directly via HX711</text>
+  <text x="92" y="404" class="body">load cell and AS5600 12-bit rotary encoder—never guessed from wave height.</text>
+  <text x="82" y="430" class="body">• Benchmarks passive Schottky rectification vs. active MOSFET bridge and</text>
+  <text x="92" y="447" class="body">adaptive load matching before any wet pool deployment.</text>
+  <text x="82" y="474" class="mono">Bench Rig Incremental Cost: ~$85–$100</text>
+
+  <!-- RIGHT PANEL: Side-Wall Pool Rig -->
+  <rect x="576" y="108" width="500" height="408" rx="10" class="panel" />
+  <text x="596" y="134" class="mono">PHASE 2B · REAL-WORLD POOL VALIDATION</text>
+  <text x="596" y="155" class="h3">Side-Wall Anchored Point Absorber</text>
+
+  <!-- Pool Deck & Wall -->
+  <path d="M 604 290 L 760 290 L 760 478 L 604 478 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5" />
+  <text x="682" y="395" text-anchor="middle" class="mono-muted">POOL DECK</text>
+  <text x="682" y="411" text-anchor="middle" class="mono-muted">&amp; SIDE WALL</text>
+
+  <!-- Overflow gutter notch -->
+  <rect x="742" y="290" width="18" height="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2" />
+
+  <!-- Water body -->
+  <path d="M 760 356 Q 815 344, 870 356 T 980 356 T 1052 356 L 1052 478 L 760 478 Z" class="water" />
+  <text x="1008" y="454" text-anchor="middle" class="mono">POOL WATER</text>
+
+  <!-- Weighted Deck Base & Cantilevered Frame -->
+  <rect x="632" y="266" width="96" height="24" rx="3" fill="#334155" stroke="#0F172A" stroke-width="1.5" />
+  <text x="680" y="282" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="9">5–10 kg BASE</text>
+  <!-- Vertical post + cantilever -->
+  <rect x="674" y="196" width="12" height="70" class="struct" />
+  <rect x="674" y="196" width="218" height="12" class="struct" />
+  <!-- Triangulated brace -->
+  <line x1="686" y1="256" x2="778" y2="208" stroke="#0F172A" stroke-width="4" />
+
+  <!-- Dry Electronics Box on Deck -->
+  <rect x="708" y="218" width="96" height="44" rx="5" class="accent-fill" />
+  <text x="756" y="238" text-anchor="middle" class="mono">DRY ENCLOSURE</text>
+  <text x="756" y="252" text-anchor="middle" class="mono-muted">Gen · PMIC · Cell</text>
+
+  <!-- Dual Polymer Bearings -->
+  <rect x="862" y="186" width="24" height="58" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" />
+  <text x="900" y="204" class="mono-dark">2× Igus DryLin</text>
+  <text x="900" y="218" class="mono-muted">Polymer Bearings</text>
+
+  <!-- 316 Stainless Guide Rod -->
+  <line x1="874" y1="168" x2="874" y2="372" stroke="#0F172A" stroke-width="3.2" />
+  <text x="900" y="256" class="mono-muted">Ø8 mm 316 SS Rod</text>
+  <text x="900" y="270" class="mono-muted">+ GT2 Belt Stage</text>
+
+  <!-- Ballasted Foam Float -->
+  <rect x="822" y="338" width="104" height="38" rx="8" class="accent-fill" />
+  <rect x="858" y="346" width="32" height="22" rx="3" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.2" />
+  <text x="874" y="394" text-anchor="middle" class="mono-dark">Ø300 mm Closed-Cell Float</text>
+  <text x="874" y="408" text-anchor="middle" class="mono-muted">+ Sealed SS Ballast (No Lead)</text>
+
+  <!-- Heave Arrow -->
+  <line x1="944" y1="332" x2="944" y2="378" stroke="#1D4ED8" stroke-width="1.8" />
+  <polygon points="944,328 939,337 949,337" fill="#1D4ED8" />
+  <polygon points="944,382 939,373 949,373" fill="#1D4ED8" />
+  <text x="996" y="358" text-anchor="middle" class="mono">BIDIRECTIONAL</text>
+  <text x="996" y="371" text-anchor="middle" class="mono">HEAVE STROKE</text>
+</svg>

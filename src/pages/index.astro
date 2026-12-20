@@ -1,0 +1,533 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const hardwareCount = projects.filter((p) => p.data.category === 'hardware').length;
+const embeddedCount = projects.filter((p) => p.data.category === 'embedded').length;
+
+const coursework = [
+  'MATLAB',
+  'Statics & Dynamics',
+  'Materials',
+  'Physics',
+  'Multivariable Calculus',
+  'Engineering Design',
+];
+
+const toolingRibbon = [
+  'Autodesk Fusion',
+  'KiCad',
+  'Power Electronics',
+  'ESP32',
+  'Arduino C++',
+  'Data Acquisition',
+  'Bench Testing',
+  'Python',
+  'MATLAB',
+  'CNC Machining',
+  'Laser Cutting',
+  '3D Printing',
+];
+---
+
+<BaseLayout>
+  <!-- Full-Viewport Hero -->
+  <section class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <!-- Subtle Flanking Engineering Motifs (Desktop Only) -->
+    <svg class="hero-motif hero-motif-left" viewBox="0 0 220 340" fill="none" aria-hidden="true">
+      <line x1="28" y1="24" x2="28" y2="316" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.45" />
+      <line x1="20" y1="170" x2="205" y2="170" stroke="currentColor" stroke-width="1" opacity="0.35" />
+      <path d="M28 170 C 56 80, 84 80, 112 170 S 168 260, 196 170" stroke="var(--accent)" stroke-width="1.6" opacity="0.6" />
+      <path d="M28 170 C 56 115, 84 115, 112 170 S 168 225, 196 170" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.4" />
+      <circle cx="70" cy="102" r="3.5" fill="var(--accent)" opacity="0.7" />
+      <circle cx="154" cy="238" r="3.5" fill="var(--accent)" opacity="0.7" />
+      <text x="38" y="42" fill="currentColor" opacity="0.55" font-family="IBM Plex Mono, monospace" font-size="10">V(t) · EM INDUCTION</text>
+      <text x="38" y="308" fill="currentColor" opacity="0.45" font-family="IBM Plex Mono, monospace" font-size="9.5">POWER &amp; ENERGY</text>
+    </svg>
+
+    <svg class="hero-motif hero-motif-right" viewBox="0 0 220 340" fill="none" aria-hidden="true">
+      <rect x="44" y="48" width="136" height="92" rx="8" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.4" />
+      <circle cx="112" cy="94" r="24" stroke="var(--accent)" stroke-width="1.5" opacity="0.6" />
+      <circle cx="112" cy="94" r="8" stroke="currentColor" stroke-width="1.2" opacity="0.5" />
+      <path d="M112 118 V 176 L 146 210 H 184" stroke="var(--accent)" stroke-width="1.5" opacity="0.55" />
+      <path d="M84 140 V 196 L 60 220 H 28" stroke="currentColor" stroke-width="1.2" opacity="0.4" />
+      <circle cx="184" cy="210" r="3.5" fill="var(--accent)" opacity="0.75" />
+      <circle cx="28" cy="220" r="3" fill="currentColor" opacity="0.5" />
+      <text x="46" y="38" fill="currentColor" opacity="0.55" font-family="IBM Plex Mono, monospace" font-size="10">CAD · PCB · FIRMWARE</text>
+      <text x="86" y="294" fill="currentColor" opacity="0.45" font-family="IBM Plex Mono, monospace" font-size="9.5">REV 2026.12</text>
+    </svg>
+
+    <div class="container hero-container">
+      <div class="hero-center">
+        <div class="hero-pill">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          <span>Trinity University · B.S. Engineering Science · San Antonio, TX</span>
+        </div>
+
+        <h1 class="hero-title">Theodore Ho</h1>
+        <p class="hero-role">Engineering Portfolio</p>
+
+        <p class="hero-bio">
+          Designing, building, and testing practical hardware across mechanical
+          systems, custom PCBs, and embedded instrumentation—with a goal to
+          pursue research in power engineering and energy conversion.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-pill" href="#projects">See my work</a>
+          <a class="btn btn-pill" href="#contact">Get in touch</a>
+        </div>
+
+        <div class="hero-secondary-links">
+          <a
+            href={`${base}/Theodore-Ho-Resume.pdf`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resume (PDF) ↗
+          </a>
+          <span class="link-sep" aria-hidden="true">/</span>
+          <a
+            href="https://github.com/hotheodore"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ↗
+          </a>
+          <span class="link-sep" aria-hidden="true">/</span>
+          <a
+            href="https://www.linkedin.com/in/theodore-ho1/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="stats-strip" role="region" aria-label="Profile highlights">
+        <div class="stat-cell">
+          <div class="stat-label">Cumulative GPA</div>
+          <div class="stat-value mono">3.97</div>
+          <div class="stat-detail">Trinity University</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Documented Projects</div>
+          <div class="stat-value mono">{projects.length}</div>
+          <div class="stat-detail">CAD · PCB · Testing · Firmware</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Research Direction</div>
+          <div class="stat-value">Power Engineering</div>
+          <div class="stat-detail">Energy &amp; electromechanical systems</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Athletics</div>
+          <div class="stat-value mono">20+ hrs/wk</div>
+          <div class="stat-detail">Collegiate Swimming</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Workbench & Coursework Strip -->
+  <section class="workbench-section" aria-label="Current engineering focus">
+    <div class="container">
+      <div class="workbench-grid">
+        <div class="workbench-card">
+          <div class="workbench-header">
+            <span class="workbench-kicker">Currently on the Bench · PRJ-01</span>
+            <a class="workbench-link" href={`${base}/projects/side-wall-wave-harvester/`}>
+              Open spec sheet →
+            </a>
+          </div>
+          <h2 class="workbench-title">Side-Wall Wave Energy Harvester</h2>
+          <p class="workbench-desc">
+            Engineering a side-wall mounted pool wave harvester with dry
+            deck-side electronics and a benchtop linear wave-emulator to map
+            stage-by-stage losses under a $300 budget.
+          </p>
+          <ol class="milestone-track" aria-label="Project milestones">
+            <li class="milestone is-done">
+              <span class="milestone-step mono">01</span>
+              <span>Mechanical &amp; CAD Architecture</span>
+            </li>
+            <li class="milestone is-current">
+              <span class="milestone-step mono">02</span>
+              <span>Generator &amp; Bench Rig Testing</span>
+            </li>
+            <li class="milestone">
+              <span class="milestone-step mono">03</span>
+              <span>Rectification &amp; Pool Validation</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="workbench-card">
+          <div class="workbench-header">
+            <span class="workbench-kicker">Academic &amp; Research Track</span>
+            <span class="mono" style="font-size: 0.75rem; color: var(--ink-muted);">
+              B.S. Engineering Science
+            </span>
+          </div>
+          <h2 class="workbench-title">Power Engineering &amp; Fundamentals</h2>
+          <p class="workbench-desc">
+            Combining hands-on electromechanical prototyping with quantitative
+            coursework at Trinity University to prepare for research in power
+            generation and energy systems.
+          </p>
+          <div class="coursework-wrap">
+            <span class="coursework-label mono">Relevant Coursework</span>
+            <ul class="coursework-list">
+              {coursework.map((course) => (
+                <li class="course-chip">{course}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Selected Work</span>
+          <h2 class="section-title">Engineering Projects</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
+          <button class="filter-btn is-active" type="button" data-filter="all">
+            All ({projects.length})
+          </button>
+          <button class="filter-btn" type="button" data-filter="hardware">
+            Mechanical / EE ({hardwareCount})
+          </button>
+          <button class="filter-btn" type="button" data-filter="embedded">
+            Embedded ({embeddedCount})
+          </button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        {projects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills -->
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Capabilities</span>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+        <p class="section-subtitle">
+          Hardware, electrical, and software tools applied across lab and personal builds.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card-head">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <span class="skill-index mono">01</span>
+          </div>
+          <h3 class="skill-card-title">Design &amp; Fabrication</h3>
+          <ul class="skill-items">
+            <li>Autodesk Fusion (CAD)</li>
+            <li>KiCad (Schematic &amp; 2-Layer PCB)</li>
+            <li>3D Printing &amp; Rapid Prototyping</li>
+            <li>CNC Machining &amp; Laser Cutting</li>
+            <li>Circuit Design &amp; Power Electronics</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-head">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+              </svg>
+            </div>
+            <span class="skill-index mono">02</span>
+          </div>
+          <h3 class="skill-card-title">Embedded &amp; Testing</h3>
+          <ul class="skill-items">
+            <li>ESP32 &amp; Arduino C++</li>
+            <li>Sensor Integration (IMU, Load Cell, Encoder)</li>
+            <li>Data Acquisition &amp; Instrumentation</li>
+            <li>Bluetooth &amp; Wireless Communication</li>
+            <li>Bench &amp; Mechanical Testing</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-head">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <span class="skill-index mono">03</span>
+          </div>
+          <h3 class="skill-card-title">Programming &amp; Analysis</h3>
+          <ul class="skill-items">
+            <li>Python</li>
+            <li>C++</li>
+            <li>MATLAB</li>
+            <li>JavaScript</li>
+            <li>Statics, Flow &amp; Loss Modeling</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tooling-ribbon" aria-label="Core tools and equipment">
+        <span class="tooling-label mono">Stack &amp; Shop Equipment</span>
+        <ul class="tooling-list">
+          {toolingRibbon.map((tool) => (
+            <li class="tooling-pill">{tool}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education, Experience & Leadership -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Background</span>
+          <h2 class="section-title">Education &amp; Experience</h2>
+        </div>
+        <p class="section-subtitle">
+          Academic foundation, entrepreneurial work, and team leadership.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card">
+            <div class="timeline-top">
+              <div>
+                <span class="record-type">Education</span>
+                <h3 class="record-title">B.S. Engineering Science</h3>
+                <div class="record-org">Trinity University · San Antonio, TX</div>
+              </div>
+              <span class="record-date mono">Aug 2025 – Present</span>
+            </div>
+            <ul class="record-bullets">
+              <li>
+                <strong>3.97 cumulative GPA</strong>; completed first year while
+                competing as a collegiate swimmer (20+ hours/week of practice
+                and athletic commitments).
+              </li>
+              <li>
+                Relevant coursework: MATLAB, Statics &amp; Dynamics, Materials,
+                Physics, Multivariable Calculus, Engineering Design.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card">
+            <div class="timeline-top">
+              <div>
+                <span class="record-type">Work Experience</span>
+                <h3 class="record-title">Barista</h3>
+                <div class="record-org">Fresso · Sugar Land, TX</div>
+              </div>
+              <span class="record-date mono">May 2026 – Aug 2026</span>
+            </div>
+            <ul class="record-bullets">
+              <li>
+                Prepared and served specialty coffee drinks for an average of
+                40+ customers per hour in a fast-paced environment while
+                balancing academic and athletic commitments.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card">
+            <div class="timeline-top">
+              <div>
+                <span class="record-type">Founder</span>
+                <h3 class="record-title">SwimWiser</h3>
+                <div class="record-org">Online Coaching Startup · Sugar Land, TX</div>
+              </div>
+              <span class="record-date mono">Dec 2024 – Jun 2025</span>
+            </div>
+            <ul class="record-bullets">
+              <li>
+                Founded and launched an online swimming coaching platform,
+                producing 20+ instructional videos drawing on ten years of
+                competitive swimming experience.
+              </li>
+              <li>
+                Developed practical skills in web development, digital content
+                production, and small business operations.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card">
+            <div class="timeline-top">
+              <div>
+                <span class="record-type">Education</span>
+                <h3 class="record-title">High School Diploma</h3>
+                <div class="record-org">William P. Clements High School · Sugar Land, TX</div>
+              </div>
+              <span class="record-date mono">Aug 2021 – May 2025</span>
+            </div>
+            <ul class="record-bullets">
+              <li>4.36 GPA across seven AP courses.</li>
+              <li>
+                Varsity swim captain (2023–24, 2024–25), two-time state
+                championship qualifier, water polo athlete, and member of a
+                nationally recognized orchestra.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact (Dark-Slate Anchor Card) -->
+  <section class="section section-contact" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-grid-overlay" aria-hidden="true"></div>
+        <div class="contact-main">
+          <div class="contact-copy">
+            <span class="contact-kicker">Contact</span>
+            <h2>Let's connect</h2>
+            <p>
+              Open to engineering internships, power engineering research
+              opportunities, and hands-on hardware design and testing projects.
+            </p>
+            <div
+              class="copy-feedback"
+              id="copy-feedback"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+
+          <div class="contact-links">
+            <a class="btn btn-light btn-pill" href="mailto:theodore.h1ret@gmail.com">
+              Email Me
+            </a>
+            <button
+              class="btn btn-dark-outline btn-pill"
+              type="button"
+              id="copy-email-btn"
+              data-email="theodore.h1ret@gmail.com"
+            >
+              Copy Email
+            </button>
+            <a
+              class="btn btn-dark-outline btn-pill"
+              href="https://github.com/hotheodore"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <a
+              class="btn btn-dark-outline btn-pill"
+              href="https://www.linkedin.com/in/theodore-ho1/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-portrait">
+          <img
+            src={`${base}/images/headshot.png`}
+            alt="Theodore Ho"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('#projects-grid .project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          const show = selected === 'all' || category === selected;
+          card.toggleAttribute('hidden', !show);
+        });
+      });
+    });
+
+    const copyBtn = document.getElementById('copy-email-btn');
+    const feedback = document.getElementById('copy-feedback');
+
+    if (copyBtn && feedback) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email');
+        if (!email) return;
+
+        try {
+          await navigator.clipboard.writeText(email);
+          feedback.textContent = `Copied to clipboard: ${email}`;
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy Email';
+            feedback.textContent = '';
+          }, 2500);
+        } catch {
+          feedback.textContent = email;
+        }
+      });
+    }
+  </script>
+</BaseLayout>

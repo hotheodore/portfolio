@@ -1,0 +1,29 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  caption: string;
+  recommendedPath: string;
+  src?: string;
+}
+
+const { label, title, caption, recommendedPath, src } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const resolvedSrc = src ? (src.startsWith('/') ? `${base}${src}` : src) : undefined;
+---
+
+<figure class="figure-block">
+  {resolvedSrc ? (
+    <img src={resolvedSrc} alt={`${title} — ${caption}`} loading="lazy" />
+  ) : (
+    <div class="figure-placeholder" role="img" aria-label={`Placeholder for ${title}`}>
+      <span class="figure-placeholder-tag">Media Pending · {label}</span>
+      <div class="figure-placeholder-title">{title}</div>
+      <div class="figure-placeholder-path">public{recommendedPath}</div>
+    </div>
+  )}
+  <figcaption class="figure-caption">
+    <strong>{label}</strong>
+    {caption}
+  </figcaption>
+</figure>
